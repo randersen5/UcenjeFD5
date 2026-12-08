@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Praktični primjeri za učenje HTML5 jezika">
+    <title>Učenje HTML5 - praktični primjeri</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Učenje HTML5 jezika</h1>
+        <p>Jednostavni primjeri HTML oznaka i atributa</p>
+    </header>
+
+    <hr>
+
+    <nav>
+        <h2>Navigacija</h2>
+        <ul>
+            <li><a href="#naslovi">Naslovi i tekst</a></li>
+            <li><a href="#poveznice">Poveznice</a></li>
+            <li><a href="#slike">Slike</a></li>
+            <li><a href="#liste">Liste</a></li>
+            <li><a href="#tablice">Tablice</a></li>
+            <li><a href="#forme">Obrasci</a></li>
+            <li><a href="#multimedija">Multimedija</a></li>
+        </ul>
+    </nav>
+
+    <hr>
+
+    <main>
+
+        <section id="naslovi">
+            <h2>1. Naslovi i tekst</h2>
+
+            <p>HTML omogućuje korištenje šest razina naslova:</p>
+
+            <h1>Naslov H1</h1>
+            <h2>Naslov H2</h2>
+            <h3>Naslov H3</h3>
+            <h4>Naslov H4</h4>
+            <h5>Naslov H5</h5>
+            <h6>Naslov H6</h6>
+
+            <p>Ovo je običan odlomak teksta.</p>
+            <p><strong>Ovo je podebljani tekst.</strong></p>
+            <p><em>Ovo je naglašeni tekst.</em></p>
+            <p><mark>Ovo je označeni tekst.</mark></p>
+            <p><del>Ovo je izbrisani tekst.</del></p>
+            <p>Voda ima kemijsku formulu H<sub>2</sub>O.</p>
+            <p>Matematički izraz: 2<sup>3</sup> = 8.</p>
+        </section>
+
+        <hr>
+
+        <section id="poveznice">
+            <h2>2. Poveznice</h2>
+
+            <p>Primjer poveznice na drugu web stranicu:</p>
+
+            <a href="https://www.w3.org/">
+                Službena stranica W3C
+            </a>
+
+            <p>Primjer otvaranja poveznice u novoj kartici:</p>
+
+            <a href="https://developer.mozilla.org/"
+               target="_blank"
+               rel="noopener noreferrer">
+                MDN Web Docs
+            </a>
+
+            <p>Primjer poveznice za slanje e-maila:</p>
+
+            <a href="mailto:info@example.com">
+                Pošalji e-mail
+            </a>
+        </section>
+
+        <hr>
+
+        <section id="slike">
+            <h2>3. Slike</h2>
+
+            <p>Primjer umetanja slike:</p>
+
+            <img
+                src="slika.jpg"
+                alt="Primjer fotografije"
+                width="300"
+                height="200"
+            >
+
+            <p>
+                Atribut src određuje lokaciju slike,
+                alt opisuje sliku, a width i height određuju dimenzije.
+            </p>
+        </section>
+
+        <hr>
+
+        <section id="liste">
+            <h2>4. Liste</h2>
+
+            <h3>Neuređena lista</h3>
+
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+
+            <h3>Uređena lista</h3>
+
+            <ol>
+                <li>Pokreni preglednik</li>
+                <li>Otvori uređivač teksta</li>
+                <li>Napiši HTML dokument</li>
+                <li>Spremi datoteku</li>
+            </ol>
+
+            <h3>Opisna lista</h3>
+
+            <dl>
+                <dt>HTML</dt>
+                <dd>Jezik za označavanje sadržaja web stranica.</dd>
+
+                <dt>CSS</dt>
+                <dd>Jezik za oblikovanje web stranica.</dd>
+
+                <dt>JavaScript</dt>
+                <dd>Programski jezik za interaktivnost.</dd>
+            </dl>
+        </section>
+
+        <hr>
+
+        <section id="tablice">
+            <h2>5. Tablice</h2>
+
+            <table border="1">
+                <caption>Primjer tablice učenika</caption>
+
+                <thead>
+                    <tr>
+                        <th>Ime</th>
+                        <th>Prezime</th>
+                        <th>Ocjena</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Ivan</td>
+                        <td>Ivić</td>
+                        <td>5</td>
+                    </tr>
+
+                    <tr>
+                        <td>Ana</td>
+                        <td>Anić</td>
+                        <td>4</td>
+                    </tr>
+
+                    <tr>
+                        <td>Marko</td>
+                        <td>Marković</td>
+                        <td>5</td>
+                    </tr>
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="2">Ukupan broj učenika</td>
+                        <td>3</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="forme">
+            <h2>6. Obrasci (forme)</h2>
+
+            <form action="#" method="post">
+
+                <p>
+                    <label for="ime">Ime i prezime:</label>
+                    <input type="text" id="ime" name="ime"
+                           placeholder="Unesite ime" required>
+                </p>
+
+                <p>
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="ime@example.com" required>
+                </p>
+
+                <p>
+                    <label for="lozinka">Lozinka:</label>
+                    <input type="password" id="lozinka"
+                           name="lozinka">
+                </p>
+
+                <p>
+                    <label for="datum">Datum rođenja:</label>
+                    <input type="date" id="datum" name="datum">
+                </p>
+
+                <p>
+                    <label for="boja">Omiljena boja:</label>
+                    <input type="color" id="boja" name="boja">
+                </p>
+
+                <p>Odaberite spol:</p>
+
+                <input type="radio" id="muski"
+                       name="spol" value="muski">
+                <label for="muski">Muški</label>
+
+                <input type="radio" id="zenski"
+                       name="spol" value="zenski">
+                <label for="zenski">Ženski</label>
+
+                <p>Odaberite interese:</p>
+
+                <input type="checkbox" id="sport" name="interesi"
+                       value="sport">
+                <label for="sport">Sport</label>
+
+                <input type="checkbox" id="glazba" name="interesi"
+                       value="glazba">
+                <label for="glazba">Glazba</label>
+
+                <p>
+                    <label for="grad">Odaberite grad:</label>
+
+                    <select id="grad" name="grad">
+                        <option value="">Odaberite...</option>
+                        <option value="zagreb">Zagreb</option>
+                        <option value="split">Split</option>
+                        <option value="rijeka">Rijeka</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="poruka">Vaša poruka:</label>
+                    <textarea id="poruka" name="poruka"
+                              rows="5" cols="30"></textarea>
+                </p>
+
+                <button type="submit">Pošalji</button>
+                <button type="reset">Poništi</button>
+
+            </form>
+        </section>
+
+        <hr>
+
+        <section id="multimedija">
+            <h2>7. Multimedija</h2>
+
+            <h3>Audio zapis</h3>
+
+            <audio controls>
+                <source src="zvuk.mp3" type="audio/mpeg">
+                Vaš preglednik ne podržava audio element.
+            </audio>
+
+            <h3>Video zapis</h3>
+
+            <video width="400" controls>
+                <source src="video.mp4" type="video/mp4">
+                Vaš preglednik ne podržava video element.
+            </video>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>8. Semantički HTML5 elementi</h2>
+
+            <article>
+                <h3>Što je semantički HTML?</h3>
+                <p>
+                    Semantički elementi opisuju značenje i ulogu
+                    pojedinih dijelova web stranice.
+                </p>
+            </article>
+
+            <details>
+                <summary>Prikaži dodatne informacije</summary>
+                <p>
+                    Element details omogućuje prikazivanje i skrivanje
+                    dodatnog sadržaja bez JavaScripta.
+                </p>
+            </details>
+
+            <p>
+                Napredak u učenju HTML-a:
+                <progress value="70" max="100">70%</progress>
+            </p>
+
+            <p>
+                Rezultat testa:
+                <meter value="8" min="0" max="10">8 od 10</meter>
+            </p>
+        </section>
+
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026. Učenje HTML5 jezika.</p>
+        <p>Primjer edukativne web stranice izrađene isključivo u HTML5.</p>
+    </footer>
+
+</body>
+</html>
