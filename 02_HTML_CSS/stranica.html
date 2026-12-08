@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Naučite osnove HTML-a kroz jednostavne primjere i objašnjenja.">
+    <title>Učenje HTML-a</title>
+</head>
+<body>
+
+    <header>
+        <h1>Učenje HTML-a</h1>
+        <p>Dobrodošli na stranicu za učenje osnova HTML-a!</p>
+    </header>
+
+    <nav>
+        <h2>Navigacija</h2>
+        <ul>
+            <li><a href="#uvod">Uvod</a></li>
+            <li><a href="#osnove">Osnove HTML-a</a></li>
+            <li><a href="#elementi">HTML elementi</a></li>
+            <li><a href="#primjer">Primjer koda</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="uvod">
+            <h2>Što je HTML?</h2>
+            <p>
+                HTML (HyperText Markup Language) je jezik za označavanje
+                pomoću kojeg stvaramo strukturu web stranica.
+                HTML određuje naslove, odlomke, slike, poveznice i druge
+                elemente web stranice.
+            </p>
+        </section>
+
+        <section id="osnove">
+            <h2>Osnove HTML-a</h2>
+
+            <article>
+                <h3>Struktura HTML dokumenta</h3>
+                <p>
+                    Svaki HTML5 dokument započinje deklaracijom
+                    &lt;!DOCTYPE html&gt; i sadrži elemente
+                    html, head i body.
+                </p>
+            </article>
+
+            <article>
+                <h3>HTML oznake</h3>
+                <p>
+                    HTML oznake koriste se za definiranje sadržaja.
+                    Većina oznaka ima početnu i završnu oznaku.
+                </p>
+            </article>
+        </section>
+
+        <section id="elementi">
+            <h2>Najčešći HTML elementi</h2>
+
+            <ul>
+                <li><strong>&lt;h1&gt;</strong> - glavni naslov</li>
+                <li><strong>&lt;p&gt;</strong> - odlomak teksta</li>
+                <li><strong>&lt;a&gt;</strong> - poveznica</li>
+                <li><strong>&lt;img&gt;</strong> - slika</li>
+                <li><strong>&lt;ul&gt;</strong> - neuređena lista</li>
+                <li><strong>&lt;table&gt;</strong> - tablica</li>
+            </ul>
+        </section>
+
+        <section id="primjer">
+            <h2>Primjer HTML koda</h2>
+
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="hr"&gt;
+&lt;head&gt;
+    &lt;title&gt;Moja prva stranica&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Pozdrav svijete!&lt;/h1&gt;
+    &lt;p&gt;Ovo je moja prva HTML stranica.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>Preporučeni resursi za učenje</h2>
+            <ol>
+                <li>
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/HTML"
+                       target="_blank" rel="noopener noreferrer">
+                        MDN Web Docs - HTML
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.w3schools.com/html/"
+                       target="_blank" rel="noopener noreferrer">
+                        W3Schools - HTML Tutorial
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.w3.org/"
+                       target="_blank" rel="noopener noreferrer">
+                        W3C - World Wide Web Consortium
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+        <section id="kontakt">
+            <h2>Kontaktirajte nas</h2>
+
+            <form action="#" method="post">
+                <p>
+                    <label for="ime">Ime:</label>
+                    <input type="text" id="ime" name="ime" required>
+                </p>
+
+                <p>
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" required>
+                </p>
+
+                <p>
+                    <label for="poruka">Poruka:</label>
+                    <textarea id="poruka" name="poruka"
+                              rows="5" cols="30"></textarea>
+                </p>
+
+                <button type="submit">Pošalji</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026. Učenje HTML-a. Sva prava pridržana.</p>
+        <p>Stranica izrađena pomoću HTML5 tehnologije.</p>
+    </footer>
+
+</body>
+</html>
