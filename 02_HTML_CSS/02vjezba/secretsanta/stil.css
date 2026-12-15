@@ -1,0 +1,260 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
+
+:root {
+    --red: #c83b42;
+    --dark-red: #9f252e;
+    --green: #174c3b;
+    --cream: #fffaf0;
+    --gold: #e9bd70;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #ffffff15 2px, transparent 3px),
+        linear-gradient(135deg, #123e32, #0b2923);
+    background-size: 35px 35px, auto;
+    color: var(--cream);
+    padding: 30px 16px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.santa {
+    font-size: 65px;
+    animation: float 3s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 8vw, 55px);
+    color: var(--gold);
+    margin: 8px 0;
+}
+
+.subtitle {
+    color: #d6e2d9;
+    font-size: 14px;
+}
+
+.card {
+    background: var(--cream);
+    color: #25372f;
+    border-radius: 22px;
+    padding: 27px;
+    margin-bottom: 20px;
+    box-shadow: 0 15px 40px #00000025;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 17px;
+    color: var(--green);
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    min-width: 0;
+    flex: 1;
+    padding: 14px;
+    border: 2px solid #e5e8df;
+    border-radius: 11px;
+    font-size: 15px;
+    outline: none;
+    font-family: inherit;
+}
+
+input:focus {
+    border-color: var(--green);
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.add-btn {
+    background: var(--green);
+    color: white;
+    padding: 0 20px;
+    border-radius: 11px;
+    font-size: 14px;
+}
+
+.participants {
+    margin-top: 20px;
+    display: grid;
+    gap: 9px;
+}
+
+.person {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f1f4ed;
+    padding: 12px 14px;
+    border-radius: 10px;
+    animation: appear .3s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.person-name {
+    font-weight: 600;
+}
+
+.remove {
+    background: #f8dfdf;
+    color: #b72c35;
+    border-radius: 8px;
+    padding: 7px 11px;
+}
+
+.counter {
+    color: #78877e;
+    font-size: 12px;
+    margin-top: 14px;
+}
+
+.draw-btn {
+    width: 100%;
+    padding: 17px;
+    border-radius: 13px;
+    background: var(--red);
+    color: white;
+    font-size: 17px;
+    box-shadow: 0 5px 0 var(--dark-red);
+}
+
+.draw-btn:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.draw-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.result {
+    display: none;
+    text-align: center;
+}
+
+.result-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.result h2 {
+    margin-bottom: 8px;
+}
+
+.result p {
+    color: #7b8980;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.reveal-list {
+    display: grid;
+    gap: 12px;
+}
+
+.reveal-item {
+    background: #f1f4ed;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.reveal-item button {
+    width: 100%;
+    background: var(--green);
+    color: white;
+    padding: 13px;
+    border-radius: 9px;
+}
+
+.revealed {
+    margin-top: 12px;
+    padding: 16px;
+    background: #fff0d7;
+    border: 1px dashed var(--gold);
+    border-radius: 10px;
+    animation: appear .4s ease;
+}
+
+.revealed strong {
+    display: block;
+    font-size: 22px;
+    color: var(--dark-red);
+    margin-top: 5px;
+}
+
+.reset-btn {
+    margin-top: 20px;
+    padding: 13px 20px;
+    border-radius: 10px;
+    background: #e9ece5;
+    color: #43574a;
+}
+
+.footer {
+    text-align: center;
+    color: #b7c8bc;
+    font-size: 12px;
+    padding: 15px;
+}
+
+.notice {
+    color: #b72c35;
+    font-size: 13px;
+    margin-top: 12px;
+    display: none;
+}
+
+@media(max-width: 450px) {
+    .card { padding: 20px; }
+    .input-row { flex-direction: column; }
+    .add-btn { padding: 13px; }
+}

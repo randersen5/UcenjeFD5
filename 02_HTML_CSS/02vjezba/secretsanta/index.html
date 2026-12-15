@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Santa 🎅</title>
+<link rel="stylesheet" href="stil.css">
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="santa">🎅</div>
+        <h1>Secret Santa</h1>
+        <p class="subtitle">Malo čarolije, puno poklona i tajnih iznenađenja 🎄</p>
+    </header>
+
+    <section class="card">
+        <h2>🎁 Sudionici</h2>
+
+        <div class="input-row">
+            <input
+                type="text"
+                id="nameInput"
+                placeholder="Upiši ime sudionika..."
+                maxlength="35"
+            >
+            <button class="add-btn" onclick="addPerson()">+ Dodaj</button>
+        </div>
+
+        <div class="participants" id="participants"></div>
+
+        <div class="counter" id="counter">0 sudionika</div>
+        <div class="notice" id="notice"></div>
+    </section>
+
+    <section class="card">
+        <h2>✨ Vrijeme je za izvlačenje!</h2>
+        <p style="font-size:14px;color:#78877e;margin-bottom:20px;">
+            Kada dodate sve sudionike, kliknite gumb i neka čarolija počne!
+        </p>
+
+        <button class="draw-btn" id="drawBtn" onclick="drawNames()">
+            🎄 Izvuci Secret Santa parove
+        </button>
+    </section>
+
+    <section class="card result" id="result">
+        <div class="result-icon">🎁</div>
+        <h2>Izvlačenje je završeno!</h2>
+        <p>Svaki sudionik može otkriti kome kupuje poklon.</p>
+
+        <div class="reveal-list" id="revealList"></div>
+
+        <button class="reset-btn" onclick="resetDraw()">
+            🔄 Ponovi izvlačenje
+        </button>
+    </section>
+
+    <div class="footer">
+        Napravljeno s ❤️ i malo božićne čarolije
+    </div>
+
+</div>
+
+<script>
+let people = JSON.parse(localStorage.getItem('santaPeople')) || [];
+let assignments = {};
+let drawn = false;
+let revealed = [];
+
+const input = document.getElementById('nameInput');
+
+input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') addPerson();
+});
+
+function save() {
+    localStorage.setItem('santaPeople', JSON.stringify(people));
+}
+
+function addPerson() {
+    const name = input.value.trim();
+
+    if (!name) {
+        showNotice('Upiši ime prije dodavanja!');
+        return;
+    }
+
+    if (people.some(p => p.toLowerCase() === name.toLowerCase())) {
+        showNotice('Ova osoba već postoji!');
+        return;
+    }
+
+    if (drawn) {
+        showNotice('Prvo resetiraj izvlačenje!');
+        return;
+    }
+
+    people.push(name);
+    input.value = '';
+    save();
+    render();
+    input.focus();
+}
+
+function removePerson(index) {
+    if (drawn) return;
+
+    people.splice(index, 1);
+    save();
+    render();
+}
+
+function showNotice(message) {
+    const notice = document.getElementById('notice');
+    notice.textContent = message;
+    notice.style.display = 'block';
+
+    setTimeout(() => {
+        notice.style.display = 'none';
+    }, 2500);
+}
+
+function render() {
+    const list = document.getElementById('participants');
+
+    list.innerHTML = '';
+
+    people.forEach((person, index) => {
+        const div = document.createElement('div');
+        div.className = 'person';
+
+        const name = document.createElement('span');
+        name.className = 'person-name';
+        name.textContent = '🎅 ' + person;
+
+        const remove = document.createElement('button');
+        remove.className = 'remove';
+        remove.textContent = '✕';
+        remove.onclick = () => removePerson(index);
+        remove.disabled = drawn;
+
+        div.append(name, remove);
+        list.appendChild(div);
+    });
+
+    document.getElementById('counter').textContent =
+        people.length + (people.length === 1 ? ' sudionik' : ' sudionika');
+
+    document.getElementById('drawBtn').disabled =
+        people.length < 2 || drawn;
+}
+
+function shuffle(array) {
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+    }
+
+    return result;
+}
+
+function drawNames() {
+    if (people.length < 2 || drawn) return;
+
+    // Nasumično miješanje dok nitko ne izvuče sebe.
+    let shuffled = [];
+
+    do {
+        shuffled = shuffle(people);
+    } while (shuffled.some((person, i) => person === people[i]));
+
+    assignments = {};
+
+    people.forEach((person, index) => {
+        assignments[person] = shuffled[index];
+    });
+
+    drawn = true;
+    revealed = [];
+
+    render();
+    showResults();
+}
+
+function showResults() {
+    const result = document.getElementById('result');
+    const list = document.getElementById('revealList');
+
+    result.style.display = 'block';
+    list.innerHTML = '';
+
+    people.forEach(person => {
+        const div = document.createElement('div');
+        div.className = 'reveal-item';
+
+        const title = document.createElement('strong');
+        title.textContent = '🎅 ' + person;
+
+        const btn = document.createElement('button');
+        btn.textContent = '🔒 Otkrij kome kupujem poklon';
+        btn.onclick = () => revealPerson(person, div, btn);
+
+        div.append(title, btn);
+        list.appendChild(div);
+    });
+
+    result.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+}
+
+function revealPerson(person, container, button) {
+    if (revealed.includes(person)) return;
+
+    revealed.push(person);
+
+    const box = document.createElement('div');
+    box.className = 'revealed';
+
+    const text = document.createElement('span');
+    text.textContent = 'Tvoj Secret Santa poklon ide osobi:';
+
+    const name = document.createElement('strong');
+    name.textContent = '🎁 ' + assignments[person];
+
+    box.append(text, name);
+
+    button.remove();
+    container.appendChild(box);
+}
+
+function resetDraw() {
+    if (!confirm('Želiš li stvarno ponoviti izvlačenje?')) return;
+
+    assignments = {};
+    revealed = [];
+    drawn = false;
+
+    document.getElementById('result').style.display = 'none';
+
+    render();
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+render();
+</script>
+
+</body>
+</html>
