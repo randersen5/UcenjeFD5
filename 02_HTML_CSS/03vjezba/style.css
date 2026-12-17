@@ -1,0 +1,30 @@
+body{background-color: antiquewhite;}
+.sredina{
+    text-align: center;
+    color: orange;
+}
+
+
+
+
+div#sadrzaj{font-family: sans-serif;}
+
+
+
+#sadrzaj > p > b{
+font-size: 2rem;
+
+}
+
+#sadrzaj > p > u{color: red;}
+
+/*  Ovako se pisu komentari  */
+
+code{
+    font-weight: bold;
+    font-size: 1.7rem;
+   
+}
+pre{
+    color: green;
+}
