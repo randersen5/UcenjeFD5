@@ -1,0 +1,43 @@
+        body {
+            background-color: lightblue;
+            color: darkblue;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        h1 {
+            color: darkred;
+            font-size: 36px;
+           /* text-transform: uppercase;*/
+            text-shadow: 2px 2px gray;
+        }
+
+        h2 {
+            color: darkgreen;
+            font-style: italic;
+            text-decoration: underline;
+        }
+
+        p {
+            text-align: justify;
+            text-indent: 20px;
+            letter-spacing: 1px;
+        }
+
+        div {
+            background-color: white;
+            color: black;
+            font-size: 18px;
+        }
+
+        span {
+            color: red;
+            font-weight: bold;
+        }
+
+        a {
+            color: darkred;
+            text-decoration: none;
+        }
